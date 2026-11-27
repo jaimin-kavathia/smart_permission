@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_permission/smart_permission.dart';
 import 'package:smart_permission/testing.dart';
@@ -38,13 +38,16 @@ void main() {
   });
 
   group('single permission', () {
-    testWidgets('already granted returns granted without dialogs',
-        (tester) async {
+    testWidgets('already granted returns granted without dialogs', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.statuses[Permission.camera] = PermissionStatus.granted;
 
       final result = await SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
 
       expect(result, SmartPermissionResult.granted);
       expect(analytics.requestedCounts, isEmpty);
@@ -56,7 +59,9 @@ void main() {
       gateway.requestResults[Permission.camera] = [PermissionStatus.granted];
 
       final result = await SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
 
       expect(result, SmartPermissionResult.granted);
       expect(analytics.requestedCounts[Permission.camera], 1);
@@ -71,7 +76,9 @@ void main() {
       ];
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
 
       // Built-in title and description for camera.
@@ -88,7 +95,9 @@ void main() {
       gateway.requestResults[Permission.camera] = [PermissionStatus.denied];
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Not now'));
       await tester.pumpAndSettle();
@@ -97,8 +106,9 @@ void main() {
       expect(analytics.deniedCounts[Permission.camera], 1);
     });
 
-    testWidgets('permanently denied: settings flow re-checks after return',
-        (tester) async {
+    testWidgets('permanently denied: settings flow re-checks after return', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.requestResults[Permission.camera] = [
         PermissionStatus.permanentlyDenied,
@@ -107,7 +117,9 @@ void main() {
           PermissionStatus.granted;
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Open Settings'), findsOneWidget);
@@ -116,12 +128,16 @@ void main() {
 
       expect(await future, SmartPermissionResult.granted);
       expect(gateway.openSettingsCalls, 1);
-      expect(gateway.waitForSettingsReturnCalls, 1,
-          reason: 'must wait for the user to return before re-checking');
+      expect(
+        gateway.waitForSettingsReturnCalls,
+        1,
+        reason: 'must wait for the user to return before re-checking',
+      );
     });
 
-    testWidgets('permanently denied: settings cannot open shows fallback',
-        (tester) async {
+    testWidgets('permanently denied: settings cannot open shows fallback', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.requestResults[Permission.camera] = [
         PermissionStatus.permanentlyDenied,
@@ -129,7 +145,9 @@ void main() {
       gateway.canOpenSettings = false;
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Open Settings'));
       await tester.pumpAndSettle();
@@ -146,7 +164,9 @@ void main() {
       gateway.requestResults[Permission.camera] = [PermissionStatus.restricted];
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('restricted on this device'), findsOneWidget);
@@ -160,8 +180,9 @@ void main() {
       expect(gateway.openSettingsCalls, 0);
     });
 
-    testWidgets('rationale-first explains before the native prompt',
-        (tester) async {
+    testWidgets('rationale-first explains before the native prompt', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.requestResults[Permission.camera] = [PermissionStatus.granted];
 
@@ -175,7 +196,9 @@ void main() {
       // Dialog appears before request() has been called.
       expect(find.text('Camera Access'), findsOneWidget);
       expect(
-          gateway.statuses[Permission.camera], isNot(PermissionStatus.granted));
+        gateway.statuses[Permission.camera],
+        isNot(PermissionStatus.granted),
+      );
       await tester.tap(find.text('Allow'));
       await tester.pumpAndSettle();
 
@@ -183,47 +206,49 @@ void main() {
     });
 
     testWidgets(
-        'rationale-first is skipped once Android reported permanent denial',
-        (tester) async {
-      final ctx = await pumpHost(tester);
-      gateway
-        ..androidStatusSemantics = true
-        ..requestResults[Permission.camera] = [
-          PermissionStatus.permanentlyDenied,
-          PermissionStatus.permanentlyDenied,
-        ];
+      'rationale-first is skipped once Android reported permanent denial',
+      (tester) async {
+        final ctx = await pumpHost(tester);
+        gateway
+          ..androidStatusSemantics = true
+          ..requestResults[Permission.camera] = [
+            PermissionStatus.permanentlyDenied,
+            PermissionStatus.permanentlyDenied,
+          ];
 
-      // First call: status says `denied`, so the rationale is shown, then
-      // the request reveals the permanent denial.
-      var future = SmartPermission.requestResult(
-        context: ctx,
-        permission: Permission.camera,
-        showRationaleFirst: true,
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Allow'));
-      await tester.pumpAndSettle();
-      expect(find.text('Open Settings'), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-      expect(await future, SmartPermissionResult.permanentlyDenied);
+        // First call: status says `denied`, so the rationale is shown, then
+        // the request reveals the permanent denial.
+        var future = SmartPermission.requestResult(
+          context: ctx,
+          permission: Permission.camera,
+          showRationaleFirst: true,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Allow'));
+        await tester.pumpAndSettle();
+        expect(find.text('Open Settings'), findsOneWidget);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(await future, SmartPermissionResult.permanentlyDenied);
 
-      // Second call: straight to the settings dialog, no rationale first.
-      future = SmartPermission.requestResult(
-        context: ctx,
-        permission: Permission.camera,
-        showRationaleFirst: true,
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Allow'), findsNothing);
-      expect(find.text('Open Settings'), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-      expect(await future, SmartPermissionResult.permanentlyDenied);
-    });
+        // Second call: straight to the settings dialog, no rationale first.
+        future = SmartPermission.requestResult(
+          context: ctx,
+          permission: Permission.camera,
+          showRationaleFirst: true,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Allow'), findsNothing);
+        expect(find.text('Open Settings'), findsOneWidget);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(await future, SmartPermissionResult.permanentlyDenied);
+      },
+    );
 
-    testWidgets('rationale-first returns after the user re-enables asking',
-        (tester) async {
+    testWidgets('rationale-first returns after the user re-enables asking', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway
         ..androidStatusSemantics = true
@@ -233,13 +258,17 @@ void main() {
         ];
 
       // Learn that camera is blocked (no rationale, no dialogs: no context).
-      expect(await SmartPermission.requestResult(permission: Permission.camera),
-          SmartPermissionResult.permanentlyDenied);
+      expect(
+        await SmartPermission.requestResult(permission: Permission.camera),
+        SmartPermissionResult.permanentlyDenied,
+      );
       // The user switches it back to "Ask every time"; the next native
       // request shows the OS prompt and the user denies it normally.
       gateway.statuses[Permission.camera] = PermissionStatus.denied;
-      expect(await SmartPermission.requestResult(permission: Permission.camera),
-          SmartPermissionResult.denied);
+      expect(
+        await SmartPermission.requestResult(permission: Permission.camera),
+        SmartPermissionResult.denied,
+      );
 
       final future = SmartPermission.requestResult(
         context: ctx,
@@ -258,8 +287,9 @@ void main() {
       Object? seen;
       SmartPermission.config.onError = (e, st) => seen = e;
 
-      final result =
-          await SmartPermission.requestResult(permission: Permission.camera);
+      final result = await SmartPermission.requestResult(
+        permission: Permission.camera,
+      );
 
       expect(result, SmartPermissionResult.error);
       expect(seen, isA<StateError>());
@@ -268,25 +298,30 @@ void main() {
     test('no context and no navigatorKey: native-only flow', () async {
       gateway.requestResults[Permission.camera] = [PermissionStatus.denied];
 
-      final result =
-          await SmartPermission.requestResult(permission: Permission.camera);
+      final result = await SmartPermission.requestResult(
+        permission: Permission.camera,
+      );
 
       expect(result, SmartPermissionResult.denied);
       expect(analytics.deniedCounts[Permission.camera], 1);
     });
 
-    testWidgets('navigatorKey enables dialogs without a context',
-        (tester) async {
+    testWidgets('navigatorKey enables dialogs without a context', (
+      tester,
+    ) async {
       final key = GlobalKey<NavigatorState>();
       SmartPermission.config.navigatorKey = key;
-      await tester.pumpWidget(MaterialApp(
-        navigatorKey: key,
-        home: const Scaffold(body: SizedBox.shrink()),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: key,
+          home: const Scaffold(body: SizedBox.shrink()),
+        ),
+      );
       gateway.requestResults[Permission.camera] = [PermissionStatus.denied];
 
-      final future =
-          SmartPermission.requestResult(permission: Permission.camera);
+      final future = SmartPermission.requestResult(
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Camera Access'), findsOneWidget);
@@ -298,12 +333,13 @@ void main() {
   });
 
   group('multiple permissions', () {
-    testWidgets('batch flow with one combined rationale dialog',
-        (tester) async {
+    testWidgets('batch flow with one combined rationale dialog', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.statuses[Permission.camera] = PermissionStatus.granted;
       gateway.requestResults[Permission.microphone] = [
-        PermissionStatus.granted
+        PermissionStatus.granted,
       ];
       gateway.requestResults[Permission.location] = [PermissionStatus.denied];
 
@@ -348,8 +384,9 @@ void main() {
       expect(results[Permission.location], SmartPermissionResult.granted);
     });
 
-    testWidgets('permanently denied group gets one settings dialog',
-        (tester) async {
+    testWidgets('permanently denied group gets one settings dialog', (
+      tester,
+    ) async {
       final ctx = await pumpHost(tester);
       gateway.requestResults[Permission.camera] = [
         PermissionStatus.permanentlyDenied,
@@ -384,8 +421,10 @@ void main() {
       final ctx = await pumpHost(tester);
       gateway.requestResults[Permission.photos] = [PermissionStatus.limited];
 
-      final ok =
-          await SmartPermission.request(ctx, permission: Permission.photos);
+      final ok = await SmartPermission.request(
+        ctx,
+        permission: Permission.photos,
+      );
 
       expect(ok, isTrue);
     });
@@ -395,8 +434,10 @@ void main() {
       gateway.statuses[Permission.camera] = PermissionStatus.granted;
       gateway.requestResults[Permission.microphone] = [PermissionStatus.denied];
 
-      final future = SmartPermission.requestMultiple(ctx,
-          permissions: [Permission.camera, Permission.microphone]);
+      final future = SmartPermission.requestMultiple(
+        ctx,
+        permissions: [Permission.camera, Permission.microphone],
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Not now'));
       await tester.pumpAndSettle();
@@ -416,7 +457,9 @@ void main() {
       gateway.requestResults[Permission.camera] = [PermissionStatus.denied];
 
       final future = SmartPermission.requestResult(
-          context: ctx, permission: Permission.camera);
+        context: ctx,
+        permission: Permission.camera,
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Autoriser'), findsOneWidget);
@@ -434,7 +477,8 @@ void main() {
       ];
 
       final result = await SmartPermission.requestResult(
-          permission: Permission.notification);
+        permission: Permission.notification,
+      );
 
       expect(result, SmartPermissionResult.provisional);
       expect(result.canProceed, isTrue);

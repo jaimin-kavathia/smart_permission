@@ -3,12 +3,13 @@ description: Example app demonstrating the smart_permission package (Android/iOS
 publish_to: "none"
 
 environment:
-  sdk: ^3.9.2
-  flutter: ">=3.10.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
   smart_permission:
     path: ../
 

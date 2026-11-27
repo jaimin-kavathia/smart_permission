@@ -64,19 +64,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           # Keep in sync with `environment.flutter` in pubspec.yaml.
-          flutter-version: "3.27.0"
+          flutter-version: "3.44.0"
           channel: stable
           cache: true
-
-      # The example app targets a newer SDK; pub would try to resolve it
-      # alongside the package, so leave it out of this job.
-      - name: Exclude the example app
-        run: rm -rf example
-
-      # flutter_lints 6 needs Dart 3.8; it is a dev dependency only, so use
-      # the last version that supports this SDK.
-      - name: Use lints compatible with the minimum SDK
-        run: flutter pub add dev:flutter_lints:^5.0.0
 
       - name: Resolve lowest allowed dependency versions
         run: flutter pub downgrade

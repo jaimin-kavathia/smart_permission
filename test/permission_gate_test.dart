@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_permission/smart_permission.dart';
 import 'package:smart_permission/testing.dart';
@@ -68,24 +68,32 @@ void main() {
 
     expect(find.text('camera content'), findsOneWidget);
     expect(gateway.requestedPermissions, [Permission.camera]);
-    expect(
-        changes, [SmartPermissionResult.denied, SmartPermissionResult.granted]);
+    expect(changes, [
+      SmartPermissionResult.denied,
+      SmartPermissionResult.granted,
+    ]);
   });
 
-  testWidgets('permanently denied: opens settings, re-checks on resume',
-      (tester) async {
+  testWidgets('permanently denied: opens settings, re-checks on resume', (
+    tester,
+  ) async {
     gateway.statuses[Permission.camera] = PermissionStatus.permanentlyDenied;
 
     await pumpGate(tester, cameraGate());
 
     expect(
-        find.textContaining('enable it in the app settings'), findsOneWidget);
+      find.textContaining('enable it in the app settings'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Open Settings'));
     await tester.pumpAndSettle();
 
     expect(gateway.openSettingsCalls, 1);
-    expect(gateway.requestedPermissions, isEmpty,
-        reason: 'a request cannot help a permanently denied permission');
+    expect(
+      gateway.requestedPermissions,
+      isEmpty,
+      reason: 'a request cannot help a permanently denied permission',
+    );
     expect(find.byType(AlertDialog), findsNothing);
 
     // The user enables the camera in settings and comes back.
@@ -106,8 +114,9 @@ void main() {
     expect(find.byType(FilledButton), findsNothing);
   });
 
-  testWidgets('custom fallback gets the result and a request callback',
-      (tester) async {
+  testWidgets('custom fallback gets the result and a request callback', (
+    tester,
+  ) async {
     gateway.requestResults[Permission.camera] = [PermissionStatus.granted];
 
     await pumpGate(
@@ -136,8 +145,9 @@ void main() {
     expect(find.text('camera content'), findsOneWidget);
   });
 
-  testWidgets('requestOnMount does not request when already granted',
-      (tester) async {
+  testWidgets('requestOnMount does not request when already granted', (
+    tester,
+  ) async {
     gateway.statuses[Permission.camera] = PermissionStatus.granted;
 
     await pumpGate(tester, cameraGate(requestOnMount: true));

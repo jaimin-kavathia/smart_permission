@@ -1,3 +1,25 @@
+## 2.0.0
+
+Moves to Flutter's standalone design packages. The Dart API is unchanged.
+
+### Breaking
+
+- Uses [`material_ui`](https://pub.dev/packages/material_ui) and
+  [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) instead of
+  `package:flutter/material.dart` and `package:flutter/cupertino.dart`, which
+  are deprecated as of Flutter 3.50. Your app must use the same packages for
+  the built-in dialogs and `PermissionGate` to find their theme and
+  localizations; see Flutter's
+  [migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+  Apps that have not migrated yet should stay on 1.x.
+- Requires **Flutter 3.44 / Dart 3.12**, the minimum for `material_ui` and
+  `cupertino_ui`.
+
+### Changed
+
+- Code is formatted with the current Dart formatter style.
+- The example app uses `material_ui`.
+
 ## 1.1.0
 
 New features; no breaking changes.

@@ -21,7 +21,8 @@ abstract class SmartPermissionGateway {
 
   /// Requests all [permissions] in one native batch flow.
   Future<Map<Permission, PermissionStatus>> requestMultiple(
-      List<Permission> permissions);
+    List<Permission> permissions,
+  );
 
   /// Opens the app settings screen. Returns false when unsupported.
   Future<bool> openAppSettings();
@@ -45,8 +46,8 @@ class DefaultSmartPermissionGateway implements SmartPermissionGateway {
 
   @override
   Future<Map<Permission, PermissionStatus>> requestMultiple(
-          List<Permission> permissions) =>
-      permissions.request();
+    List<Permission> permissions,
+  ) => permissions.request();
 
   @override
   Future<bool> openAppSettings() => ph.openAppSettings();

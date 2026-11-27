@@ -81,14 +81,20 @@ no implementation for them.
 
 ```yaml
 dependencies:
-  smart_permission: ^1.1.0
+  smart_permission: ^2.0.0
 ```
 
 ```dart
 import 'package:smart_permission/smart_permission.dart';
 ```
 
-**Requirements:** Flutter 3.27+ (Dart 3.6+).
+**Requirements:** Flutter 3.44+ (Dart 3.12+).
+
+The built-in dialogs and `PermissionGate` are built with Flutter's standalone
+[`material_ui`](https://pub.dev/packages/material_ui) and
+[`cupertino_ui`](https://pub.dev/packages/cupertino_ui) packages, so your app
+should use them too. If your app still imports `package:flutter/material.dart`,
+see [Upgrading to 2.0](#to-20).
 
 ---
 
@@ -589,6 +595,26 @@ app demonstrates:
 ---
 
 ## Upgrading
+
+### To 2.0
+
+The Dart API is unchanged; what changed is where the Material and Cupertino
+widgets come from.
+
+- Requires Flutter 3.44+ / Dart 3.12+.
+- The package now uses `material_ui` and `cupertino_ui` instead of
+  `package:flutter/material.dart` and `package:flutter/cupertino.dart`, which
+  Flutter 3.50 deprecates. Your app needs to use the same packages, otherwise
+  the built-in dialogs cannot find their theme and localizations and fail to
+  open (reported through `SmartPermission.config.onError`). Follow Flutter's
+  [migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui);
+  on Flutter 3.50+ it is one command:
+
+  ```sh
+  dart fix --apply --code=migrate_design_widgets
+  ```
+
+- Not ready to migrate your app yet? Stay on `smart_permission: ^1.1.0`.
 
 ### To 1.1
 

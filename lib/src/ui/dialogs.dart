@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'permission_dialog_style.dart';
 import '../core/config.dart';
@@ -10,14 +10,15 @@ import '../core/config.dart';
 /// ```dart
 /// SmartPermission.config.customDialogBuilder = myBuilder;
 /// ```
-typedef PermissionDialogBuilder = Future<bool?> Function(
-  BuildContext context, {
-  required PermissionDialogStyle style,
-  required String title,
-  required String message,
-  required String primaryText,
-  required String secondaryText,
-});
+typedef PermissionDialogBuilder =
+    Future<bool?> Function(
+      BuildContext context, {
+      required PermissionDialogStyle style,
+      required String title,
+      required String message,
+      required String primaryText,
+      required String secondaryText,
+    });
 
 /// Default dialog implementation for Material/Cupertino/adaptive styles.
 Future<bool?> showPermissionDialog(
@@ -45,8 +46,9 @@ Future<bool?> showPermissionDialog(
         dialogTheme: DialogThemeData(
           backgroundColor: colorScheme.surface,
           surfaceTintColor: colorScheme.surfaceTint,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           titleTextStyle: TextStyle(
             color: colorScheme.onSurface,
             fontSize: 20,

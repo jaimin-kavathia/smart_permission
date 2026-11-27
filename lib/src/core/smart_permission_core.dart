@@ -163,9 +163,11 @@ class SmartPermissionCore {
       final proceed = await _showDialog(
         ctx,
         style: effectiveStyle,
-        title: cfg.resolveTitle(permission, title) ??
+        title:
+            cfg.resolveTitle(permission, title) ??
             strings.permissionRequiredTitle,
-        message: cfg.resolveDescription(permission, message) ??
+        message:
+            cfg.resolveDescription(permission, message) ??
             strings.formatGenericRationale(permissionDisplayName(permission)),
         primaryText: okButtonText ?? strings.allow,
         secondaryText: denyButtonText ?? strings.notNow,
@@ -199,9 +201,11 @@ class SmartPermissionCore {
       final retry = await _showDialog(
         ctx,
         style: effectiveStyle,
-        title: cfg.resolveTitle(permission, title) ??
+        title:
+            cfg.resolveTitle(permission, title) ??
             strings.permissionRequiredTitle,
-        message: cfg.resolveDescription(permission, message) ??
+        message:
+            cfg.resolveDescription(permission, message) ??
             strings.formatGenericRationale(permissionDisplayName(permission)),
         primaryText: okButtonText ?? strings.allow,
         secondaryText: denyButtonText ?? strings.notNow,
@@ -237,7 +241,8 @@ class SmartPermissionCore {
         await _showDialog(
           ctx,
           style: effectiveStyle,
-          title: cfg.resolveTitle(permission, title) ??
+          title:
+              cfg.resolveTitle(permission, title) ??
               strings.permissionRestrictedTitle,
           message: message ?? strings.restrictedMessage,
           primaryText: okButtonText ?? strings.ok,
@@ -253,14 +258,16 @@ class SmartPermissionCore {
         return SmartPermissionResult.permanentlyDenied;
       }
       final description = cfg.resolveDescription(permission, message);
-      final blockedMessage = message ??
+      final blockedMessage =
+          message ??
           (description == null || description.isEmpty
               ? strings.blockedMessage
               : '$description ${strings.blockedMessage}');
       final open = await _showDialog(
         ctx,
         style: effectiveStyle,
-        title: cfg.resolveTitle(permission, title) ??
+        title:
+            cfg.resolveTitle(permission, title) ??
             strings.permissionBlockedTitle,
         message: blockedMessage,
         primaryText: settingsButtonText ?? strings.openSettings,

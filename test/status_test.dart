@@ -24,8 +24,9 @@ void main() {
         Permission.contacts: PermissionStatus.restricted,
       });
 
-      final results =
-          await SmartPermission.statuses(gateway.statuses.keys.toList());
+      final results = await SmartPermission.statuses(
+        gateway.statuses.keys.toList(),
+      );
 
       expect(results, {
         Permission.camera: SmartPermissionResult.granted,
@@ -38,31 +39,39 @@ void main() {
       expect(gateway.requestedPermissions, isEmpty);
     });
 
-    test('Android: reports a permanent denial found by an earlier request',
-        () async {
-      gateway
-        ..androidStatusSemantics = true
-        ..requestResults[Permission.camera] = [
-          PermissionStatus.permanentlyDenied,
-        ];
+    test(
+      'Android: reports a permanent denial found by an earlier request',
+      () async {
+        gateway
+          ..androidStatusSemantics = true
+          ..requestResults[Permission.camera] = [
+            PermissionStatus.permanentlyDenied,
+          ];
 
-      expect(await SmartPermission.status(Permission.camera),
+        expect(
+          await SmartPermission.status(Permission.camera),
           SmartPermissionResult.denied,
-          reason: 'Android cannot tell before a request');
+          reason: 'Android cannot tell before a request',
+        );
 
-      await SmartPermission.requestResult(permission: Permission.camera);
+        await SmartPermission.requestResult(permission: Permission.camera);
 
-      expect(await SmartPermission.status(Permission.camera),
-          SmartPermissionResult.permanentlyDenied);
-    });
+        expect(
+          await SmartPermission.status(Permission.camera),
+          SmartPermissionResult.permanentlyDenied,
+        );
+      },
+    );
 
     test('platform error returns error and reports it', () async {
       Object? reported;
       SmartPermission.config.onError = (e, _) => reported = e;
       gateway.statusError = StateError('boom');
 
-      expect(await SmartPermission.status(Permission.camera),
-          SmartPermissionResult.error);
+      expect(
+        await SmartPermission.status(Permission.camera),
+        SmartPermissionResult.error,
+      );
       expect(reported, isA<StateError>());
     });
   });

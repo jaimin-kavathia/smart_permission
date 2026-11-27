@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../ui/dialogs.dart';
@@ -293,7 +293,9 @@ class SmartPermissionConfig {
   /// non-empty, else [descriptionProvider], else the built-in text, else a
   /// generic message from [strings].
   String? resolveDescription(
-      Permission permission, String? explicitDescription) {
+    Permission permission,
+    String? explicitDescription,
+  ) {
     if (explicitDescription != null && explicitDescription.isNotEmpty) {
       return explicitDescription;
     }

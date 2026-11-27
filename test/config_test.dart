@@ -26,38 +26,48 @@ void main() {
       SmartPermission.config.titleProvider = (p) => 'Title from provider';
       SmartPermission.config.descriptionProvider = (p) => 'Desc from provider';
 
-      final title = SmartPermission.config
-          .resolveTitle(Permission.photos, 'Explicit Title');
-      final desc = SmartPermission.config
-          .resolveDescription(Permission.photos, 'Explicit Desc');
+      final title = SmartPermission.config.resolveTitle(
+        Permission.photos,
+        'Explicit Title',
+      );
+      final desc = SmartPermission.config.resolveDescription(
+        Permission.photos,
+        'Explicit Desc',
+      );
 
       expect(title, 'Explicit Title');
       expect(desc, 'Explicit Desc');
     });
 
     test('provider used when explicit is null and overrides default', () {
-      SmartPermission.config.titleProvider =
-          (p) => p == Permission.microphone ? 'Mic Title' : null;
-      SmartPermission.config.descriptionProvider =
-          (p) => p == Permission.microphone ? 'Mic Desc' : null;
+      SmartPermission.config.titleProvider = (p) =>
+          p == Permission.microphone ? 'Mic Title' : null;
+      SmartPermission.config.descriptionProvider = (p) =>
+          p == Permission.microphone ? 'Mic Desc' : null;
 
-      final title =
-          SmartPermission.config.resolveTitle(Permission.microphone, null);
-      final desc = SmartPermission.config
-          .resolveDescription(Permission.microphone, null);
+      final title = SmartPermission.config.resolveTitle(
+        Permission.microphone,
+        null,
+      );
+      final desc = SmartPermission.config.resolveDescription(
+        Permission.microphone,
+        null,
+      );
 
       expect(title, 'Mic Title');
       expect(desc, 'Mic Desc');
     });
 
     test('provider returning null falls back to built-in texts', () {
-      SmartPermission.config.titleProvider =
-          (p) => p == Permission.microphone ? 'Mic Title' : null;
-      SmartPermission.config.descriptionProvider =
-          (p) => p == Permission.microphone ? 'Mic Desc' : null;
+      SmartPermission.config.titleProvider = (p) =>
+          p == Permission.microphone ? 'Mic Title' : null;
+      SmartPermission.config.descriptionProvider = (p) =>
+          p == Permission.microphone ? 'Mic Desc' : null;
 
-      expect(SmartPermission.config.resolveTitle(Permission.camera, null),
-          'Camera Access');
+      expect(
+        SmartPermission.config.resolveTitle(Permission.camera, null),
+        'Camera Access',
+      );
       expect(
         SmartPermission.config.resolveDescription(Permission.camera, null),
         'We need camera access to capture photos or scan codes.',

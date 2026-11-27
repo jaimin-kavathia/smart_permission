@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart' show Permission;
 
 import '../core/config.dart';
@@ -12,11 +12,12 @@ import 'permission_dialog_style.dart';
 /// [result] says why (denied, permanentlyDenied, restricted, error) and
 /// [request] runs the appropriate action: the full request flow, or opening
 /// app settings when the permission is permanently denied.
-typedef PermissionGateFallbackBuilder = Widget Function(
-  BuildContext context,
-  SmartPermissionResult result,
-  VoidCallback request,
-);
+typedef PermissionGateFallbackBuilder =
+    Widget Function(
+      BuildContext context,
+      SmartPermissionResult result,
+      VoidCallback request,
+    );
 
 /// Shows [builder] only while [permission] is usable (granted, limited, or
 /// provisional), and a fallback with a call to action otherwise.
@@ -216,7 +217,8 @@ class _DefaultGateFallback extends StatelessWidget {
     final restricted = result == SmartPermissionResult.restricted;
     final blocked = result == SmartPermissionResult.permanentlyDenied;
 
-    final heading = cfg.resolveTitle(permission, title) ??
+    final heading =
+        cfg.resolveTitle(permission, title) ??
         (restricted
             ? strings.permissionRestrictedTitle
             : strings.permissionRequiredTitle);
@@ -224,13 +226,14 @@ class _DefaultGateFallback extends StatelessWidget {
     final body = restricted
         ? strings.restrictedMessage
         : blocked
-            ? '$explanation ${strings.blockedMessage}'.trim()
-            : explanation;
+        ? '$explanation ${strings.blockedMessage}'.trim()
+        : explanation;
     final label = blocked ? strings.openSettings : strings.allow;
 
     final effectiveStyle = style ?? cfg.defaultDialogStyle;
     final platform = Theme.of(context).platform;
-    final cupertino = effectiveStyle == PermissionDialogStyle.cupertino ||
+    final cupertino =
+        effectiveStyle == PermissionDialogStyle.cupertino ||
         (effectiveStyle == PermissionDialogStyle.adaptive &&
             (platform == TargetPlatform.iOS ||
                 platform == TargetPlatform.macOS));
@@ -242,12 +245,18 @@ class _DefaultGateFallback extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(heading,
-                style: textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(
+              heading,
+              style: textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             if (body.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(body,
-                  style: textTheme.bodyMedium, textAlign: TextAlign.center),
+              Text(
+                body,
+                style: textTheme.bodyMedium,
+                textAlign: TextAlign.center,
+              ),
             ],
             if (!restricted) ...[
               const SizedBox(height: 16),

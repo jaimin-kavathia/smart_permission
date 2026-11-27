@@ -88,10 +88,9 @@ class FakeSmartPermissionGateway implements SmartPermissionGateway {
 
   @override
   Future<Map<Permission, PermissionStatus>> requestMultiple(
-      List<Permission> permissions) async {
-    return {
-      for (final p in permissions) p: await request(p),
-    };
+    List<Permission> permissions,
+  ) async {
+    return {for (final p in permissions) p: await request(p)};
   }
 
   @override

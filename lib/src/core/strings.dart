@@ -27,17 +27,17 @@ class SmartPermissionStrings {
         'Permission is disabled. You can enable it in the app settings.',
     this.restrictedMessage =
         'This permission is restricted on this device (for example by '
-            'parental controls) and cannot be enabled from the app.',
+        'parental controls) and cannot be enabled from the app.',
     this.openSettingsManuallyTitle = 'Open settings manually',
     this.openSettingsManuallyMessage =
         'We couldn\'t open settings automatically. Please enable this '
-            'permission in your system or browser settings and return to '
-            'the app.',
+        'permission in your system or browser settings and return to '
+        'the app.',
     this.multipleRationaleMessage =
         'This app needs the following permissions: {permissions}.',
     this.multipleBlockedMessage =
         'The following permissions are disabled: {permissions}. You can '
-            'enable them in the app settings.',
+        'enable them in the app settings.',
     this.genericRationaleMessage =
         'This feature needs permission: {permission}.',
   });

@@ -46,10 +46,9 @@ class SmartPermission {
 
   /// Like [status], for several [permissions] at once.
   static Future<Map<Permission, SmartPermissionResult>> statuses(
-      List<Permission> permissions) async {
-    return {
-      for (final p in permissions) p: await _core.statusResult(p),
-    };
+    List<Permission> permissions,
+  ) async {
+    return {for (final p in permissions) p: await _core.statusResult(p)};
   }
 
   /// True when [permission] can be used right now (granted, limited, or
